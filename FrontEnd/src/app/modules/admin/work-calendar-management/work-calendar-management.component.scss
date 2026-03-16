@@ -1,0 +1,196 @@
+.button-app-function {
+    margin-right: 10px !important;
+    background-color: #b45cea; 
+    color: white;
+  }
+  
+  .dropdown-filter-function {
+    font-size: 14px; 
+    padding-bottom: 0; 
+    max-height: 64px;
+  }
+  
+  .attendance-report-mode {
+    height: 40px;
+    align-items: center;
+  }
+  
+  table {
+    width: 100%;
+  }
+    
+  th.mat-header-cell,
+  td.mat-cell {
+    text-align: center;
+    border-left: 0.5px solid #696969;
+    border-right: 0.5px solid #696969;
+    padding: 0px !important;
+    border-color: #696969;
+  }
+  
+  .custom-font {
+    font-size: 12px !important;
+  }
+  
+  .custom-group-header-font {
+    font-size: 16px;
+    color: white;
+  }
+  
+  .example-container {
+    position: relative;
+    padding-right: 17px;
+  }
+  
+  .example-table-container {
+    position: relative;
+    height: calc(100% - 326px);
+    max-height: 68vh;
+    overflow: auto;
+  }
+  
+  .table {
+    width: 100%;
+  }
+  
+  .header-table-color {
+    border-color: #696969;
+    text-align: center;
+    font-weight: bold;
+    color: #186598;
+  }
+  
+  .first-header-color {
+    background-color: #307abd;
+    border-color: #696969;
+    text-align: center;
+    font-weight: bold;
+  }
+  
+  .bold-row {
+    font-weight: bold;
+  }
+  
+  .data-bold-row {
+    background-color: #ededed;
+  }
+  
+  .tableCellFixedMonth {
+    width: 70px;
+    min-width: 70px;
+  }
+  
+  .tableCellFixedWeek {
+    width: 180px;
+    min-width: 180px;
+  }
+  
+  .tableCellFixedDay {
+    width: 720px;
+    min-width: 240px;
+  }
+  
+  .first-table-cell-fixed {
+    width: 180px !important;
+    min-width: 180px !important;
+  }
+  
+  .total-table-cell-fixed {
+    width: 80px;
+    min-width: 80px;
+  }
+  
+  .report-header-row {
+    height: 32px;
+    max-height: 32px;
+  }
+  
+  .report-row {
+    height: 26px;
+    max-height: 26px;
+  }
+  
+  .form-function-filter {
+    display: flex;
+    align-items: center;
+    max-height: 64px;
+    margin-top: 6px;
+  }
+  
+  :host::ng-deep .mat-form-field-flex {
+    padding-top: 0 !important;
+  }
+  
+  .d-none {
+    display: none !important;
+  }
+  
+  ::ng-deep .mat-menu-content {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  
+  .background-gradient {
+    background: linear-gradient(to right, #b45cea, #ff9393);
+  }
+  
+  .selected-button {
+    background-color: #b45cea;
+    color: white;
+  }
+  
+  .selected-button-type {
+    background-color: #ff9393;
+    color: white;
+  }
+
+  :host ::ng-deep .p-dropdown {
+    .p-icon-wrapper {
+      display: none;
+    }
+    .p-dropdown-items {
+      position: fixed;
+    }
+    .p-dropdown-trigger {
+      width: 0%;
+    }
+    border: none;
+  }
+
+  :host ::ng-deep .p-dropdown-panel .p-dropdown-items {
+    padding: 0 !important;
+    background-color: antiquewhite;
+    max-height: 20%;
+    overflow: auto;
+  }
+
+  :host ::ng-deep .p-inputgroup .p-inputwrapper>.p-component {
+    width: 100%;
+  }
+
+  :host ::ng-deep {
+    .p-listbox {
+      border: none;
+      .p-listbox-list .p-listbox-item {
+        padding: 0 !important;
+        .p-highlight {
+          color: white !important;
+        }
+      }
+      .p-listbox-list {
+        padding: 0 !important;
+      }
+    }
+    
+    .p-multiselect { 
+      max-height: 35px;
+      .p-multiselect-label {
+        max-width: 170px;
+        line-height: 1;
+      }
+    }
+  }
+
+  .disabledNoOfCasesDiv {
+    pointer-events: none !important;
+  }

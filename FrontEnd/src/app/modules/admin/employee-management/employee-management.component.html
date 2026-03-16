@@ -1,0 +1,145 @@
+<div class="card">
+  <!-- <p-toast></p-toast> -->
+  <p-toolbar styleClass="mb-4 gap-2">
+    <ng-template pTemplate="left">
+      <button *ngIf="isAdmin" pButton pRipple label="New" icon="pi pi-plus" class="p-button-success p-button-sm mr-2"
+        (click)="addEditEmployee()"></button>
+      <button *ngIf="isAdmin" pButton pRipple [label]="Delete" icon="pi pi-trash" class="p-button-danger p-button-sm"
+        (click)="deleteEmployee()" [disabled]="!selectedEmployees || !selectedEmployees?.length"></button>
+    </ng-template>
+
+    <ng-template pTemplate="right">
+      <button pButton label="Clear" class="p-button-outlined p-button-sm mr-2" icon="pi pi-filter-slash"
+        (click)="clear(table)"></button>
+      <button pButton label="Refresh" class="p-button-outlined p-button-sm" icon="pi pi-refresh"
+        (click)="reset()"></button>
+    </ng-template>
+  </p-toolbar>
+  <p-table #table styleClass="p-datatable-sm" [value]="dataTable" [paginator]="true" [rows]="10"
+    [showCurrentPageReport]="true" [tableStyle]="{ 'min-width': '50rem' ,'height': '100%'}"
+    (onPage)="pageChange($event)" [rowsPerPageOptions]="[10, 25, dataTable?.length]" [loading]="loading"
+    [globalFilterFields]="['displayName']" editMode="row" [(selection)]="selectedEmployees" [rowHover]="true"
+    [scrollable]="true" scrollHeight="700px" dataKey="userId">
+    <ng-template pTemplate="caption">
+      <div class="flex">
+        <span class="p-input-icon-left ml-auto">
+          <i class="pi pi-search"></i>
+          <input pInputText class="p-inputtext-sm" type="text"
+            (input)="table.filterGlobal($event.target.value, 'contains')" placeholder="Search by name" />
+        </span>
+      </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 4rem">
+          <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+        </th>
+        <th pSortableColumn="displayName" style="min-width:150px">
+          Employee
+          <p-columnFilter type="text" field="displayName" display="menu"></p-columnFilter>
+          <p-sortIcon field="displayName"></p-sortIcon>
+        </th>
+        <th pSortableColumn="email" style="min-width:150px">
+          Email
+          <p-columnFilter type="text" field="email" display="menu"></p-columnFilter>
+        </th>
+        <th pSortableColumn="role" style="min-width:150px">
+          Role
+          <p-columnFilter field="role" matchMode="equals" display="menu">
+            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+              <p-dropdown [ngModel]="value" [options]="lstRoles" (onChange)="filter($event?.value)"
+                optionLabel="displayName" optionValue="displayName" placeholder="Any">
+              </p-dropdown>
+            </ng-template>
+          </p-columnFilter>
+        </th>
+        <th pSortableColumn="phoneNumber" style="min-width:150px">
+          Phone Number
+          <p-sortIcon field="phoneNumber"></p-sortIcon>
+        </th>
+        <th style="min-width:150px">
+          Job Title
+          <p-columnFilter type="text" field="jobTitle" display="menu"></p-columnFilter>
+        </th>
+        <th style="min-width:150px">
+          Manage By
+          <p-columnFilter field="ownerId" matchMode="in" display="menu" [showMatchModes]="false" [showOperator]="false"
+            [showAddButton]="false">
+            <ng-template pTemplate="header">
+              <div class="px-3 pt-3 pb-0">
+                <span class="font-bold">Agent Picker</span>
+              </div>
+            </ng-template>
+            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+              <p-multiSelect [ngModel]="value" [options]="dataTable" placeholder="Any"
+                (onChange)="filter($event.value)">
+                <ng-template let-option pTemplate="item">
+                  <div class="inline-block vertical-align-middle">
+                    <img [alt]="" src="{{ option?.avatarUrl }}" width="24" class="vertical-align-middle" />
+                    <span class="ml-1 mt-1">{{ option?.displayName }}</span>
+                  </div>
+                </ng-template>
+              </p-multiSelect>
+            </ng-template>
+          </p-columnFilter>
+        </th>
+        <th pSortableColumn="gender" style="min-width:150px">
+          Gender
+          <p-columnFilter type="text" field="gender" display="menu"></p-columnFilter>
+          <p-sortIcon field="gender"></p-sortIcon>
+        </th>
+        <th pSortableColumn="nationality" style="min-width:150px">
+          Nationality
+          <p-columnFilter type="text" field="nationality" display="menu"></p-columnFilter>
+          <!-- <p-sortIcon field="nationality"></p-sortIcon> -->
+        </th>
+        <th pSortableColumn="nationality" style="min-width:150px">
+          Face recognition
+        </th>
+        <th pSortableColumn="nationality" style="min-width:200px">
+        </th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-employee let-editing="editing" let-ri="rowIndex">
+      <tr [pEditableRow]="employee">
+        <td>
+          <p-tableCheckbox [value]="employee"></p-tableCheckbox>
+        </td>
+        <td>
+          <nb-user (click)="openEmployeeDetail(employee)" class="custom-nb-user-small" size="small" [name]=" employee?.displayName" title="Engineer" [showTitle]="false"
+            [picture]="employee?.avatarUrl"></nb-user>
+        </td>
+        <td>{{ employee?.email }}</td>
+        <td >
+          {{employee.Roles | roles}}
+        </td>
+        <td>{{ employee?.phoneNumber }}</td>
+        <td>{{ employee?.jobTitle }}</td>
+        <td>
+          <nb-user *ngIf="employee?.manager" (click)="openEmployeeDetail(employee.manager)" class="custom-nb-user-small" size="small" [name]="(employee?.manager?.firstName || '') + ' '  + (employee?.manager?.middleName || '') + ' ' +
+          (employee?.manager?.lastName||'')" title="Engineer" [showTitle]="false"
+            [picture]="employee?.manager?.avatarUrl"></nb-user>
+        </td>
+        <td>{{ employee?.gender }}</td>
+        <td>
+          <img [src]="getNationalityImg(employee?.nationality)" class="custom-display-img">
+          {{ employee?.nationality }}
+        </td>
+        <td class="added-face">
+          <p-tag [icon]="employee?.isAppliedFace ? 'pi pi-check' : 'pi pi-times'" [severity]="employee?.isAppliedFace ? 'success' : 'danger'" [rounded]="true"></p-tag>
+        </td>
+
+        <td>
+          <button *ngIf="employee.ownerId == currentUser.userId || isAdmin" pButton pRipple icon="pi pi-pencil" class="p-button-success p-button-sm mr-2"
+            (click)="addEditEmployee(employee)"></button>
+          <button *ngIf="isAdmin" pButton pRipple icon="pi pi-trash" class="p-button-warning p-button-sm mr-2"
+            (click)="deleteEmployee(employee)"></button>
+          <button *ngIf="employee.ownerId == currentUser.userId || isAdmin" pButton pRipple icon="pi pi-camera" class="p-button-info p-button-sm mr-2"
+            (click)="addEmployeeFaceRecog(employee)"></button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="paginatorleft">
+    </ng-template>
+  </p-table>
+</div>
