@@ -76,6 +76,8 @@ import { DateFormatPipe, DateTimeFormatPipe, DateTimeToTimeNotSecondsPipe, DateT
 import {MatStepperModule} from '@angular/material/stepper';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { DateArrFormatPipe } from './pipes/date-arr-format.pipe';
+import { HasInCartPipe } from './pipes/has-in-cart.pipe';
+
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { CardModule } from 'primeng/card';
 import { StepsModule } from 'primeng/steps';
@@ -201,6 +203,7 @@ const primengModules = [
     DateArrFormatPipe,
     DateTimeToTimePipe,
     DateTimeToTimeNotSecondsPipe,
+    HasInCartPipe,
   ],
   imports: [
     CommonModule,
@@ -258,6 +261,7 @@ const primengModules = [
     DateArrFormatPipe,
     DateTimeToTimePipe,
     DateTimeToTimeNotSecondsPipe,
+    HasInCartPipe,
   ],
   providers: [
     {provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},

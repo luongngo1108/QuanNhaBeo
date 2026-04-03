@@ -35,6 +35,13 @@ export const environment = {
     apiReportScheduleManagement: apiUrl + '/ReportScheduleManagement',
     apiWorkCalendarManagement: apiUrl + '/WorkCalendarManagement',
     apiNotification: apiUrl + '/Notification',
+
+    // API RESTAURANT MANAGEMENT
+    apiBranchManagement: apiUrl + '/BranchManagement',
+    apiTableManagement: apiUrl + '/TableManagement',
+    apiDishManagement: apiUrl + '/DishManagement',
+    apiOrderManagement: apiUrl + '/OrderManagement',
+
     // SOCKET_ENDPOINT: 'http://localhost:5000/',
     SOCKET_ENDPOINT: 'https://lhhrm.xyz/',
     FACE_MATCHER_MODEL_URL: 'https://res.cloudinary.com/dudtu2qef/raw/upload/v1712589621/traning_model/faceMatcher.json'

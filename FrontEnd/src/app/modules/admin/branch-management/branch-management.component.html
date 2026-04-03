@@ -1,0 +1,65 @@
+<div class="card w-100">
+  <p-toolbar styleClass="mb-4 gap-2">
+    <ng-template pTemplate="left">
+      <button pButton pRipple label="Thêm mới" icon="pi pi-plus" class="p-button-success p-button-sm mr-2"
+        (click)="addEditBranch()"></button>
+    </ng-template>
+    <ng-template pTemplate="right">
+      <button pButton label="Xóa bộ lọc" class="p-button-outlined p-button-sm mr-2" icon="pi pi-filter-slash"
+        (click)="clear(table)"></button>
+      <button pButton label="Làm mới" class="p-button-outlined p-button-sm" icon="pi pi-refresh"
+        (click)="refreshData()"></button>
+    </ng-template>
+  </p-toolbar>
+
+  <p-table #table styleClass="p-datatable-sm" [value]="dataTable" [paginator]="true" [rows]="10"
+    [showCurrentPageReport]="true" [tableStyle]="{ 'min-width': '50rem' }" (onPage)="pageChange($event)"
+    [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading" [globalFilterFields]="['name', 'address', 'phone']"
+    [(selection)]="selectedBranches" [rowHover]="true" [scrollable]="true" scrollHeight="700px" dataKey="id">
+
+    <ng-template pTemplate="caption">
+      <div class="flex">
+        <span class="p-input-icon-left ml-auto">
+          <i class="pi pi-search"></i>
+          <input pInputText class="p-inputtext-sm" type="text"
+            (input)="table.filterGlobal($event.target['value'], 'contains')"
+            placeholder="Tìm kiếm theo tên, địa chỉ..." />
+        </span>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 4rem"><p-tableHeaderCheckbox></p-tableHeaderCheckbox></th>
+        <th pSortableColumn="name" style="min-width:180px">Tên chi nhánh <p-sortIcon field="name"></p-sortIcon></th>
+        <th pSortableColumn="address" style="min-width:200px">Địa chỉ</th>
+        <th pSortableColumn="phone" style="min-width:150px">Số điện thoại</th>
+        <th pSortableColumn="isActive" style="min-width:100px">Trạng thái</th>
+        <th style="min-width:120px"></th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-branch>
+      <tr>
+        <td><p-tableCheckbox [value]="branch"></p-tableCheckbox></td>
+        <td><b>{{ branch?.name }}</b></td>
+        <td>{{ branch?.address }}</td>
+        <td>{{ branch?.phone }}</td>
+        <td>
+          <p-tag [value]="branch?.isActive ? 'Hoạt động' : 'Tạm dừng'"
+            [severity]="branch?.isActive ? 'success' : 'warning'"></p-tag>
+        </td>
+        <td>
+          <button pButton pRipple icon="pi pi-pencil" class="p-button-sm p-button-success mr-2"
+            (click)="addEditBranch(branch)"></button>
+          <button pButton pRipple icon="pi pi-trash" class="p-button-sm p-button-danger"
+            (click)="deleteBranch(branch)"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="6">Không có dữ liệu.</td></tr>
+    </ng-template>
+  </p-table>
+</div>

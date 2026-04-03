@@ -37,6 +37,14 @@ import { AddEditWorkCalendarDetailComponent } from './work-calendar-management/a
 import { DialogGetReasonRejectedComponent } from './leave-request-management/dialog-get-reason-rejected/dialog-get-reason-rejected.component';
 import { RolesPipe } from './employee-management/roles.pipe';
 import { PopoverDetailScheduleCellComponent } from './report-schedule-management/popover-detail-schedule-cell/popover-detail-schedule-cell.component';
+import { BranchManagementComponent } from './branch-management/branch-management.component';
+import { AddEditBranchComponent } from './branch-management/add-edit-branch/add-edit-branch.component';
+import { TableManagementComponent } from './table-management/table-management.component';
+import { AddEditTableComponent } from './table-management/add-edit-table/add-edit-table.component';
+import { DishManagementComponent } from './dish-management/dish-management.component';
+import { AddEditDishComponent } from './dish-management/add-edit-dish/add-edit-dish.component';
+import { OrderManagementComponent } from './order-management/order-management.component';
+
 
 
 @NgModule({
@@ -72,7 +80,14 @@ import { PopoverDetailScheduleCellComponent } from './report-schedule-management
     AddEditWorkCalendarDetailComponent,
     DialogGetReasonRejectedComponent,
     RolesPipe,
-    PopoverDetailScheduleCellComponent
+    PopoverDetailScheduleCellComponent,
+    BranchManagementComponent,
+    AddEditBranchComponent,
+    TableManagementComponent,
+    AddEditTableComponent,
+    DishManagementComponent,
+    AddEditDishComponent,
+    OrderManagementComponent
   ],
   imports: [
     ThemeModule,

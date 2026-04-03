@@ -1,0 +1,40 @@
+<div class="dialog-side-panel">
+  <div class="dialog-header">
+    <h3>{{ action === 1 ? 'Thêm bàn ăn' : 'Sửa bàn ăn' }}</h3>
+    <button pButton icon="pi pi-times" class="p-button-text p-button-rounded" (click)="closeDialog()"></button>
+  </div>
+
+  <div class="dialog-body" [formGroup]="form">
+    <div class="field">
+      <label>Tên bàn <span class="required">*</span></label>
+      <input pInputText formControlName="tableName" placeholder="Ví dụ: Bàn 01" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>Mã bàn</label>
+      <input pInputText formControlName="tableCode" placeholder="Ví dụ: T01" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>Chi nhánh <span class="required">*</span></label>
+      <p-dropdown formControlName="branchId" [options]="branches" optionLabel="name" optionValue="id"
+        placeholder="Chọn chi nhánh" class="w-full" [style]="{'width':'100%'}"></p-dropdown>
+    </div>
+
+    <div class="field">
+      <label>Sức chứa (người)</label>
+      <p-inputNumber formControlName="capacity" [min]="1" [max]="50" class="w-full"></p-inputNumber>
+    </div>
+
+    <div class="field">
+      <label>Trạng thái</label>
+      <p-dropdown formControlName="status" [options]="statusOptions" optionLabel="label" optionValue="value"
+        class="w-full" [style]="{'width':'100%'}"></p-dropdown>
+    </div>
+  </div>
+
+  <div class="dialog-footer">
+    <button pButton label="Hủy" icon="pi pi-times" class="p-button-outlined mr-2" (click)="closeDialog()"></button>
+    <button pButton label="Lưu" icon="pi pi-save" class="p-button-success" (click)="saveData()" [loading]="isLoading" [disabled]="form.invalid"></button>
+  </div>
+</div>

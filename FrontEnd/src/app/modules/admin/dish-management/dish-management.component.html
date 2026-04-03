@@ -1,0 +1,74 @@
+<div class="card w-100">
+  <p-toolbar styleClass="mb-4 gap-2">
+    <ng-template pTemplate="left">
+      <button pButton pRipple label="Thêm món ăn" icon="pi pi-plus" class="p-button-success p-button-sm mr-2"
+        (click)="addEditDish()"></button>
+    </ng-template>
+    <ng-template pTemplate="right">
+      <button pButton label="Xóa bộ lọc" class="p-button-outlined p-button-sm mr-2" icon="pi pi-filter-slash"
+        (click)="clear(table)"></button>
+      <button pButton label="Làm mới" class="p-button-outlined p-button-sm" icon="pi pi-refresh"
+        (click)="refreshData()"></button>
+    </ng-template>
+  </p-toolbar>
+
+  <p-table #table styleClass="p-datatable-sm" [value]="dataTable" [paginator]="true" [rows]="10"
+    [showCurrentPageReport]="true" [tableStyle]="{ 'min-width': '50rem' }" (onPage)="pageChange($event)"
+    [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading"
+    [globalFilterFields]="['dishName', 'dishCode', 'category']"
+    [(selection)]="selectedDishes" [rowHover]="true" [scrollable]="true" scrollHeight="700px" dataKey="id">
+
+    <ng-template pTemplate="caption">
+      <div class="flex">
+        <span class="p-input-icon-left ml-auto">
+          <i class="pi pi-search"></i>
+          <input pInputText class="p-inputtext-sm" type="text"
+            (input)="table.filterGlobal($event.target['value'], 'contains')"
+            placeholder="Tìm kiếm theo tên món, danh mục..." />
+        </span>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 4rem"><p-tableHeaderCheckbox></p-tableHeaderCheckbox></th>
+        <th style="min-width:80px">Ảnh</th>
+        <th pSortableColumn="dishName" style="min-width:180px">Tên món <p-sortIcon field="dishName"></p-sortIcon></th>
+        <th style="min-width:120px">Mã món</th>
+        <th style="min-width:120px">Danh mục</th>
+        <th pSortableColumn="price" style="min-width:120px">Giá <p-sortIcon field="price"></p-sortIcon></th>
+        <th style="min-width:120px">Trạng thái</th>
+        <th style="min-width:120px"></th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-dish>
+      <tr>
+        <td><p-tableCheckbox [value]="dish"></p-tableCheckbox></td>
+        <td>
+          <img *ngIf="dish?.imageUrl" [src]="dish?.imageUrl" [alt]="dish?.dishName"
+            style="width:50px;height:50px;object-fit:cover;border-radius:6px;" />
+          <i *ngIf="!dish?.imageUrl" class="pi pi-image" style="font-size:2rem;color:#ccc;"></i>
+        </td>
+        <td><b>{{ dish?.dishName }}</b></td>
+        <td>{{ dish?.dishCode }}</td>
+        <td><p-badge [value]="dish?.category || 'Chưa phân loại'" severity="info"></p-badge></td>
+        <td><b class="text-primary">{{ formatCurrency(dish?.price) }}</b></td>
+        <td>
+          <p-tag [value]="dish?.isAvailable ? 'Có sẵn' : 'Hết hàng'"
+            [severity]="dish?.isAvailable ? 'success' : 'danger'"></p-tag>
+        </td>
+        <td>
+          <button pButton pRipple icon="pi pi-pencil" class="p-button-sm p-button-success mr-2"
+            (click)="addEditDish(dish)"></button>
+          <button pButton pRipple icon="pi pi-trash" class="p-button-sm p-button-danger"
+            (click)="deleteDish(dish)"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="8">Không có dữ liệu.</td></tr>
+    </ng-template>
+  </p-table>
+</div>

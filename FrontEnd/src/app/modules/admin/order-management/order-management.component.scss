@@ -1,0 +1,296 @@
+.order-screen {
+  display: flex;
+  height: calc(100vh - 120px);
+  gap: 16px;
+  padding: 8px;
+
+  // LEFT PANEL
+  .panel-dishes {
+    width: 380px;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+
+    .panel-header {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      h3 { margin: 0; font-size: 15px; font-weight: 600; }
+    }
+
+    .dish-filters {
+      padding: 12px;
+      border-bottom: 1px solid #f0f0f0;
+      .category-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+        ::ng-deep .p-chip {
+          cursor: pointer;
+          font-size: 12px;
+          padding: 2px 10px;
+          height: 26px;
+          transition: all 0.2s;
+        }
+        .active-chip ::ng-deep .p-chip {
+          background: #667eea;
+          color: #fff;
+        }
+      }
+    }
+
+    .dish-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-content: start;
+
+      .dish-card {
+        border-radius: 10px;
+        border: 2px solid transparent;
+        background: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: relative;
+        overflow: hidden;
+
+        &:hover {
+          border-color: #667eea;
+          box-shadow: 0 4px 12px rgba(102,126,234,0.2);
+          transform: translateY(-2px);
+          .dish-add-btn { opacity: 1; }
+        }
+
+        &.in-cart {
+          border-color: #28a745;
+          background: #f0fff4;
+        }
+
+        .dish-img-wrap {
+          position: relative;
+          height: 90px;
+          img { width: 100%; height: 100%; object-fit: cover; }
+          .dish-no-img {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            background: #e9ecef; color: #aaa; font-size: 1.8rem;
+          }
+          .dish-category-badge {
+            position: absolute; bottom: 4px; left: 4px;
+            background: rgba(0,0,0,0.55); color: #fff;
+            font-size: 10px; padding: 2px 6px; border-radius: 4px;
+          }
+        }
+
+        .dish-info {
+          padding: 8px;
+          .dish-name { font-size: 12px; font-weight: 600; color: #333; line-height: 1.3; margin-bottom: 3px; }
+          .dish-price { font-size: 13px; color: #e74c3c; font-weight: 700; }
+        }
+
+        .dish-add-btn {
+          position: absolute; top: 6px; right: 6px;
+          color: #667eea; font-size: 1.4rem;
+          opacity: 0; transition: opacity 0.2s;
+        }
+      }
+
+      .no-dish { grid-column: 1/-1; text-align: center; color: #aaa; padding: 24px; }
+    }
+  }
+
+  // RIGHT PANEL
+  .panel-order {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+
+    .panel-header {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: #fff;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      h3 { margin: 0; font-size: 15px; font-weight: 600; }
+    }
+
+    // Table selector
+    .table-selector-section {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      overflow: hidden;
+      flex-shrink: 0;
+
+      .table-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px;
+        max-height: 220px;
+        overflow-y: auto;
+
+        .table-card {
+          width: 110px;
+          padding: 10px;
+          border-radius: 10px;
+          text-align: center;
+          cursor: pointer;
+          border: 2px solid transparent;
+          transition: all 0.2s;
+          background: #f8f9fa;
+
+          &:hover { transform: translateY(-2px); }
+
+          &.table-selected { border-color: #667eea; background: #eef0fd; }
+          &.table-available .table-icon { color: #28a745; }
+          &.table-occupied .table-icon { color: #dc3545; }
+          &.table-reserved .table-icon { color: #ffc107; }
+
+          .table-icon { font-size: 1.6rem; margin-bottom: 4px; }
+          .table-label { font-weight: 700; font-size: 13px; color: #333; }
+          .table-branch { font-size: 10px; color: #888; margin: 2px 0; }
+          .table-status-tag { font-size: 10px; }
+        }
+
+        .no-table { color: #aaa; font-size: 13px; padding: 10px; }
+      }
+    }
+
+    // Cart
+    .cart-section {
+      flex: 1;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+
+      .current-orders-section, .new-order-section {
+        padding: 12px;
+        overflow-y: auto;
+      }
+
+      .current-orders-section { border-bottom: 1px solid #f0f0f0; max-height: 200px; }
+
+      .section-sub-title {
+        margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #666;
+      }
+
+      .existing-order-card {
+        background: #fffbf0;
+        border: 1px solid #ffe082;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 8px;
+
+        .existing-order-header {
+          display: flex; justify-content: space-between; align-items: center;
+          margin-bottom: 6px;
+          .order-id { font-size: 12px; font-weight: 600; color: #555; font-family: monospace; }
+        }
+
+        .existing-order-detail-row {
+          display: flex; justify-content: space-between;
+          font-size: 12px; color: #444; padding: 2px 0;
+        }
+
+        .existing-order-total {
+          font-size: 13px; font-weight: 600; color: #e74c3c;
+          margin-top: 6px; text-align: right;
+        }
+
+        .existing-order-actions { margin-top: 8px; }
+      }
+
+      .new-order-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .empty-cart {
+        flex: 1; display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        color: #aaa; gap: 8px; padding: 24px;
+        p { font-size: 13px; margin: 0; text-align: center; }
+      }
+
+      .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid #f5f5f5;
+
+        .cart-item-img {
+          width: 48px; height: 48px; border-radius: 8px; object-fit: cover; flex-shrink: 0;
+        }
+        .cart-item-no-img {
+          background: #e9ecef; display: flex; align-items: center; justify-content: center;
+          color: #aaa; font-size: 1.2rem;
+        }
+
+        .cart-item-info {
+          flex: 1; min-width: 0;
+          .cart-item-name { font-size: 13px; font-weight: 600; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .cart-item-price { font-size: 12px; color: #888; }
+          .cart-item-note { width: 100%; margin-top: 4px; font-size: 11px; }
+        }
+
+        .cart-item-qty {
+          display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+          .qty-num { font-size: 14px; font-weight: 700; min-width: 24px; text-align: center; }
+        }
+
+        .cart-item-subtotal {
+          font-size: 13px; font-weight: 700; color: #e74c3c; min-width: 80px; text-align: right; flex-shrink: 0;
+        }
+      }
+
+      .cart-footer {
+        padding: 12px;
+        border-top: 2px solid #f0f0f0;
+        background: #fafafa;
+        border-radius: 0 0 12px 12px;
+
+        .cart-total {
+          display: flex; justify-content: space-between; align-items: center;
+          margin-bottom: 10px;
+          span:first-child { font-size: 14px; color: #666; }
+          .total-amount { font-size: 20px; font-weight: 800; color: #e74c3c; }
+        }
+      }
+    }
+
+    .no-table-selected {
+      flex: 1;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #aaa;
+      p { font-size: 14px; margin: 0; }
+    }
+  }
+}

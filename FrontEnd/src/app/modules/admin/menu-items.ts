@@ -66,6 +66,32 @@ export const MENU_ITEMS_ADMIN: NbMenuItem[] = [
     ],
   },
   {
+    title: 'RESTAURANT',
+    icon: 'shopping-cart-outline',
+    children: [
+      {
+        title: 'Order Management',
+        icon: 'shopping-bag-outline',
+        link: '/admin/orders',
+      },
+      {
+        title: 'Branch Management',
+        icon: 'home-outline',
+        link: '/admin/branches',
+      },
+      {
+        title: 'Table Management',
+        icon: 'grid-outline',
+        link: '/admin/tables',
+      },
+      {
+        title: 'Dish Management',
+        icon: 'layers-outline',
+        link: '/admin/dishes',
+      },
+    ],
+  },
+  {
     title: 'System',
     icon: 'settings-2-outline',
     children: [

@@ -1,0 +1,150 @@
+<div class="order-screen">
+
+  <!-- LEFT PANEL: Dish List -->
+  <div class="panel-dishes">
+    <div class="panel-header">
+      <h3><i class="pi pi-list"></i> Thực đơn</h3>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="dish-filters">
+      <span class="p-input-icon-left w-full mb-2">
+        <i class="pi pi-search"></i>
+        <input pInputText class="p-inputtext-sm w-full" [(ngModel)]="searchDish"
+          (ngModelChange)="filterDishes()" placeholder="Tìm món ăn..." />
+      </span>
+      <div class="category-chips">
+        <p-chip label="Tất cả" [ngClass]="{'active-chip': !selectedCategory}"
+          (click)="selectedCategory=''; filterDishes()"></p-chip>
+        <p-chip *ngFor="let cat of categories" [label]="cat"
+          [ngClass]="{'active-chip': selectedCategory === cat}"
+          (click)="selectedCategory=cat; filterDishes()"></p-chip>
+      </div>
+    </div>
+
+    <!-- Dish cards -->
+    <div class="dish-grid">
+      <div *ngFor="let dish of filteredDishes" class="dish-card" (click)="addToCart(dish)"
+        [ngClass]="{'in-cart': cartItems | hasInCart:dish.id}">
+        <div class="dish-img-wrap">
+          <img *ngIf="dish.imageUrl" [src]="dish.imageUrl" [alt]="dish.dishName" />
+          <div *ngIf="!dish.imageUrl" class="dish-no-img"><i class="pi pi-image"></i></div>
+          <div class="dish-category-badge">{{ dish.category }}</div>
+        </div>
+        <div class="dish-info">
+          <div class="dish-name">{{ dish.dishName }}</div>
+          <div class="dish-price">{{ formatCurrency(dish.price) }}</div>
+        </div>
+        <div class="dish-add-btn">
+          <i class="pi pi-plus-circle"></i>
+        </div>
+      </div>
+      <div *ngIf="filteredDishes.length === 0" class="no-dish">Không tìm thấy món ăn nào.</div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel-order">
+
+    <!-- Table selector -->
+    <div class="table-selector-section">
+      <div class="panel-header">
+        <h3><i class="pi pi-table"></i> Chọn bàn</h3>
+        <button pButton icon="pi pi-refresh" class="p-button-text p-button-sm" (click)="loadTables()"></button>
+      </div>
+      <div class="table-grid">
+        <div *ngFor="let t of allTables" class="table-card"
+          [ngClass]="{
+            'table-available': t.status === 'Available',
+            'table-occupied': t.status === 'Occupied',
+            'table-reserved': t.status === 'Reserved',
+            'table-selected': selectedTable?.id === t.id
+          }"
+          (click)="selectTable(t)">
+          <div class="table-icon"><i class="pi pi-circle-fill"></i></div>
+          <div class="table-label">{{ t.tableName }}</div>
+          <div class="table-branch">{{ t.branch?.name }}</div>
+          <p-tag class="table-status-tag" [value]="getTableStatusLabel(t.status)"
+            [severity]="getTableStatusSeverity(t.status)"></p-tag>
+        </div>
+        <div *ngIf="allTables.length === 0" class="no-table">Chưa có bàn nào. Hãy thêm bàn trong phần Quản lý bàn ăn.</div>
+      </div>
+    </div>
+
+    <!-- Cart / Order section -->
+    <div class="cart-section" *ngIf="selectedTable">
+      <div class="panel-header">
+        <h3><i class="pi pi-shopping-cart"></i> Đặt món — {{ selectedTable?.tableName }}</h3>
+      </div>
+
+      <!-- Current pending orders on this table -->
+      <div *ngIf="currentOrders.length > 0" class="current-orders-section">
+        <h4 class="section-sub-title">Đơn đang chờ tại bàn này</h4>
+        <div *ngFor="let order of currentOrders" class="existing-order-card">
+          <div class="existing-order-header">
+            <span class="order-id">Đơn #{{ order.id?.substring(0, 8) }}</span>
+            <p-tag [value]="order.status" [severity]="getOrderStatusSeverity(order.status)"></p-tag>
+          </div>
+          <div *ngFor="let od of order.orderDetails" class="existing-order-detail-row">
+            <span>{{ od.dish?.dishName }} x{{ od.quantity }}</span>
+            <span>{{ formatCurrency(od.subTotal) }}</span>
+          </div>
+          <div class="existing-order-total">
+            Tổng: <b>{{ formatCurrency(order.totalAmount) }}</b>
+          </div>
+          <div class="existing-order-actions" *ngIf="order.status === 'Pending'">
+            <button pButton label="Thanh toán" icon="pi pi-check-circle" class="p-button-success p-button-sm mr-2"
+              (click)="payOrder(order)"></button>
+            <button pButton label="Hủy đơn" icon="pi pi-times-circle" class="p-button-danger p-button-sm"
+              (click)="cancelOrder(order)"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- New order cart -->
+      <div class="new-order-section">
+        <h4 class="section-sub-title">Món đang chọn</h4>
+        <div *ngIf="cartItems.length === 0" class="empty-cart">
+          <i class="pi pi-shopping-cart" style="font-size:2.5rem;color:#ccc;"></i>
+          <p>Nhấn vào món ăn bên trái để thêm vào giỏ</p>
+        </div>
+
+        <div *ngFor="let item of cartItems" class="cart-item">
+          <img *ngIf="item.dish.imageUrl" [src]="item.dish.imageUrl" [alt]="item.dish.dishName" class="cart-item-img" />
+          <div *ngIf="!item.dish.imageUrl" class="cart-item-img cart-item-no-img"><i class="pi pi-image"></i></div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">{{ item.dish.dishName }}</div>
+            <div class="cart-item-price">{{ formatCurrency(item.dish.price) }} / phần</div>
+            <input pInputText [(ngModel)]="item.note" placeholder="Ghi chú..." class="cart-item-note p-inputtext-sm" />
+          </div>
+          <div class="cart-item-qty">
+            <button pButton icon="pi pi-minus" class="p-button-outlined p-button-sm p-button-rounded"
+              (click)="decrementQty(item)"></button>
+            <span class="qty-num">{{ item.quantity }}</span>
+            <button pButton icon="pi pi-plus" class="p-button-outlined p-button-sm p-button-rounded"
+              (click)="incrementQty(item)"></button>
+          </div>
+          <div class="cart-item-subtotal">{{ formatCurrency(item.dish.price * item.quantity) }}</div>
+          <button pButton icon="pi pi-trash" class="p-button-text p-button-danger p-button-sm"
+            (click)="removeFromCart(item)"></button>
+        </div>
+
+        <!-- Total & Submit -->
+        <div class="cart-footer" *ngIf="cartItems.length > 0">
+          <div class="cart-total">
+            <span>Tổng cộng:</span>
+            <span class="total-amount">{{ cartTotalFormatted }}</span>
+          </div>
+          <button pButton label="Gửi đơn" icon="pi pi-send" class="p-button-success w-full"
+            (click)="submitOrder()" [loading]="submitting" [disabled]="cartItems.length === 0"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- No table selected -->
+    <div *ngIf="!selectedTable" class="no-table-selected">
+      <i class="pi pi-table" style="font-size:3rem;color:#aaa;"></i>
+      <p>Chọn một bàn để bắt đầu đặt món</p>
+    </div>
+  </div>
+</div>

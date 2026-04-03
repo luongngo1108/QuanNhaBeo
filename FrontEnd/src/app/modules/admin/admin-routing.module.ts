@@ -14,6 +14,11 @@ import { AttendanceReportManagementComponent } from './attendance-managment/atte
 import { RoleManagementComponent } from './role-management/role-management.component';
 import { SettingManagementComponent } from './setting-management/setting-management.component';
 import { WorkCalendarManagementComponent } from './work-calendar-management/work-calendar-management.component';
+import { BranchManagementComponent } from './branch-management/branch-management.component';
+import { TableManagementComponent } from './table-management/table-management.component';
+import { DishManagementComponent } from './dish-management/dish-management.component';
+import { OrderManagementComponent } from './order-management/order-management.component';
+
 
 const routes: Routes = [{
   path: '',
@@ -66,6 +71,22 @@ const routes: Routes = [{
     {
       path: 'settings',
       component: SettingManagementComponent,
+    },
+    {
+      path: 'branches',
+      component: BranchManagementComponent,
+    },
+    {
+      path: 'tables',
+      component: TableManagementComponent,
+    },
+    {
+      path: 'dishes',
+      component: DishManagementComponent,
+    },
+    {
+      path: 'orders',
+      component: OrderManagementComponent,
     },
     {
       path: '',

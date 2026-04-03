@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "F:\\Code\\Code BeHouseRestaurant\\Backend\\Backend\\Backend.csproj": {}
+    "F:\\homedev\\QuanNhaBeo\\Backend\\Backend\\Backend.csproj": {}
   },
   "projects": {
-    "F:\\Code\\Code BeHouseRestaurant\\Backend\\Backend\\Backend.csproj": {
+    "F:\\homedev\\QuanNhaBeo\\Backend\\Backend\\Backend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\Code\\Code BeHouseRestaurant\\Backend\\Backend\\Backend.csproj",
+        "projectUniqueName": "F:\\homedev\\QuanNhaBeo\\Backend\\Backend\\Backend.csproj",
         "projectName": "Backend",
-        "projectPath": "F:\\Code\\Code BeHouseRestaurant\\Backend\\Backend\\Backend.csproj",
+        "projectPath": "F:\\homedev\\QuanNhaBeo\\Backend\\Backend\\Backend.csproj",
         "packagesPath": "C:\\Users\\Luong Cute\\.nuget\\packages\\",
-        "outputPath": "F:\\Code\\Code BeHouseRestaurant\\Backend\\Backend\\obj\\",
+        "outputPath": "F:\\homedev\\QuanNhaBeo\\Backend\\Backend\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Luong Cute\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -41,6 +41,10 @@
         "net6.0": {
           "targetAlias": "net6.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[6.0.16, )"
+            },
             "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore": {
               "target": "Package",
               "version": "[6.0.16, )"
@@ -53,10 +57,6 @@
               "target": "Package",
               "version": "[6.0.16, )"
             },
-            "Microsoft.EntityFrameworkCore.SqlServer": {
-              "target": "Package",
-              "version": "[6.0.16, )"
-            },
             "Microsoft.EntityFrameworkCore.Tools": {
               "target": "Package",
               "version": "[6.0.16, )"
@@ -64,6 +64,14 @@
             "Microsoft.VisualStudio.Azure.Containers.Tools.Targets": {
               "target": "Package",
               "version": "[1.18.1, )"
+            },
+            "Pomelo.EntityFrameworkCore.MySql": {
+              "target": "Package",
+              "version": "[6.0.2, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.5.0, )"
             }
           },
           "imports": [

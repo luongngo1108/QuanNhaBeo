@@ -1,0 +1,67 @@
+<div class="card w-100">
+  <p-toolbar styleClass="mb-4 gap-2">
+    <ng-template pTemplate="left">
+      <button pButton pRipple label="Thêm bàn" icon="pi pi-plus" class="p-button-success p-button-sm mr-2"
+        (click)="addEditTable()"></button>
+    </ng-template>
+    <ng-template pTemplate="right">
+      <button pButton label="Xóa bộ lọc" class="p-button-outlined p-button-sm mr-2" icon="pi pi-filter-slash"
+        (click)="clear(table)"></button>
+      <button pButton label="Làm mới" class="p-button-outlined p-button-sm" icon="pi pi-refresh"
+        (click)="refreshData()"></button>
+    </ng-template>
+  </p-toolbar>
+
+  <p-table #table styleClass="p-datatable-sm" [value]="dataTable" [paginator]="true" [rows]="10"
+    [showCurrentPageReport]="true" [tableStyle]="{ 'min-width': '50rem' }" (onPage)="pageChange($event)"
+    [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading"
+    [globalFilterFields]="['tableName', 'tableCode', 'branch.name']"
+    [(selection)]="selectedTables" [rowHover]="true" [scrollable]="true" scrollHeight="700px" dataKey="id">
+
+    <ng-template pTemplate="caption">
+      <div class="flex">
+        <span class="p-input-icon-left ml-auto">
+          <i class="pi pi-search"></i>
+          <input pInputText class="p-inputtext-sm" type="text"
+            (input)="table.filterGlobal($event.target['value'], 'contains')"
+            placeholder="Tìm kiếm theo tên bàn..." />
+        </span>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 4rem"><p-tableHeaderCheckbox></p-tableHeaderCheckbox></th>
+        <th pSortableColumn="tableName" style="min-width:150px">Tên bàn <p-sortIcon field="tableName"></p-sortIcon></th>
+        <th style="min-width:120px">Mã bàn</th>
+        <th style="min-width:120px">Chi nhánh</th>
+        <th style="min-width:100px">Sức chứa</th>
+        <th style="min-width:120px">Trạng thái</th>
+        <th style="min-width:120px"></th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-t>
+      <tr>
+        <td><p-tableCheckbox [value]="t"></p-tableCheckbox></td>
+        <td><b>{{ t?.tableName }}</b></td>
+        <td>{{ t?.tableCode }}</td>
+        <td>{{ t?.branch?.name }}</td>
+        <td>{{ t?.capacity }} người</td>
+        <td>
+          <p-tag [value]="getStatusLabel(t?.status)" [severity]="getStatusSeverity(t?.status)"></p-tag>
+        </td>
+        <td>
+          <button pButton pRipple icon="pi pi-pencil" class="p-button-sm p-button-success mr-2"
+            (click)="addEditTable(t)"></button>
+          <button pButton pRipple icon="pi pi-trash" class="p-button-sm p-button-danger"
+            (click)="deleteTable(t)"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="7">Không có dữ liệu.</td></tr>
+    </ng-template>
+  </p-table>
+</div>
